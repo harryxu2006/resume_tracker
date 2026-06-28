@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <section class="auth-shell" id="authView">
+      <div class="auth-panel">
+        <p class="eyebrow">Private tracker</p>
+        <h1>Resume Tracker</h1>
+        <form id="authForm" autocomplete="on">
+          <label id="nameField">
+            Name
+            <input id="authName" name="name" placeholder="Harry Xu">
+          </label>
+          <label>
+            Email
+            <input id="authEmail" name="email" type="email" required placeholder="you@example.com">
+          </label>
+          <label>
+            Password
+            <input id="authPassword" name="password" type="password" required minlength="8" placeholder="At least 8 characters">
+          </label>
+          <p class="auth-error" id="authError" role="alert"></p>
+          <div class="form-actions">
+            <button class="primary-button" id="authSubmit" type="submit">Create account</button>
+            <button class="ghost-button" id="authToggle" type="button">Log in</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="app-shell" id="appView" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Applications</p>
+          <h1>Resume Tracker</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="account-label" id="accountLabel"></span>
+          <button class="icon-button" id="seedButton" type="button" title="Load sample data" aria-label="Load sample data">
+            <span aria-hidden="true">+</span>
+          </button>
+          <button class="icon-button" id="exportButton" type="button" title="Export CSV" aria-label="Export CSV">
+            <span aria-hidden="true">CSV</span>
+          </button>
+          <button class="icon-button" id="logoutButton" type="button" title="Log out" aria-label="Log out">
+            <span aria-hidden="true">Out</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="entry-panel" aria-labelledby="formTitle">
+          <h2 id="formTitle">New application</h2>
+          <form id="applicationForm" autocomplete="off">
+            <input type="hidden" id="applicationId">
+
+            <label>
+              Company
+              <input id="company" name="company" required placeholder="OpenAI">
+            </label>
+
+            <label>
+              Role
+              <input id="role" name="role" required placeholder="Software engineer intern">
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Status
+                <select id="status" name="status">
+                  <option>Wishlist</option>
+                  <option>Applied</option>
+                  <option>Interview</option>
+                  <option>Offer</option>
+                  <option>Rejected</option>
+                </select>
+              </label>
+
+              <label>
+                Priority
+                <select id="priority" name="priority">
+                  <option>High</option>
+                  <option selected>Medium</option>
+                  <option>Low</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                Date
+                <input id="date" name="date" type="date">
+              </label>
+
+              <label>
+                Deadline
+                <input id="deadline" name="deadline" type="date">
+              </label>
+            </div>
+
+            <label>
+              Location
+              <input id="location" name="location" placeholder="San Francisco, CA">
+            </label>
+
+            <label>
+              Link
+              <input id="link" name="link" type="url" placeholder="https://">
+            </label>
+
+            <label>
+              Contact
+              <input id="contact" name="contact" placeholder="Recruiter or referral">
+            </label>
+
+            <label>
+              Notes
+              <textarea id="notes" name="notes" rows="4" placeholder="Follow-up, interview topics, documents sent"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Save</button>
+              <button class="ghost-button" id="resetButton" type="button">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="workspace" aria-label="Application workspace">
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="controls">
+            <label class="search-field">
+              <span>Search</span>
+              <input id="searchInput" placeholder="Company, role, notes">
+            </label>
+
+            <label>
+              Status
+              <select id="statusFilter">
+                <option value="All">All</option>
+                <option>Wishlist</option>
+                <option>Applied</option>
+                <option>Interview</option>
+                <option>Offer</option>
+                <option>Rejected</option>
+              </select>
+            </label>
+
+            <label>
+              Sort
+              <select id="sortSelect">
+                <option value="updated">Recently updated</option>
+                <option value="deadline">Deadline</option>
+                <option value="company">Company</option>
+                <option value="priority">Priority</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Priority</th>
+                  <th>Deadline</th>
+                  <th>Contact</th>
+                  <th class="action-col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applicationsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <h2>No applications</h2>
+            <p>Add the first one from the left panel.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "resume-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Internship and application tracker with JWT authentication.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
